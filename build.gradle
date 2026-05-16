@@ -1,12 +1,6 @@
-buildscript {
-	repositories {
-		mavenCentral()
-		maven { url = "https://maven.minecraftforge.net/" }
-	}
-	
-	dependencies {
-		classpath group: "net.minecraftforge.gradle", name: "ForgeGradle", version: "5.1.+"
-	}
+plugins {
+    id 'net.minecraftforge.gradle' version '5.1.+'
+    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 apply plugin: "java"
@@ -22,21 +16,42 @@ repositories {
 	maven {
 		url = "https://maven.minecraftforge.net/"
 	}
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        forRepositories(fg.repository) // Only add this if you're using ForgeGradle, otherwise remove this line
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 dependencies {
 	minecraft "net.minecraftforge:forge:1.12.2-14.23.5.2860"
+    implementation 'org.spongepowered:mixin:0.8.5'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    implementation fg.deobf("maven.modrinth:silent-lib:Tn81upOl")
+}
+
+mixin {
+    // MixinGradle Settings
+    add sourceSets.main, 'mixins.silentlibpatch.refmap.json'
+    config 'mixins.silentlibpatch.json'
 }
 
 minecraft {
 	mappings channel: "stable", version: "39-1.12"
-	
+
 	runs {
 		"client" {
 			workingDirectory file("./run")
 			mods { "${project.name}" { source sourceSets.main } }
 		}
-		
+
 		"server" {
 			workingDirectory file("./run/server")
 			mods { "${project.name}" { source sourceSets.main } }
@@ -46,7 +61,7 @@ minecraft {
 
 processResources {
 	inputs.property "version", project.version
-	
+
 	filesMatching("mcmod.info") {
 		expand "version": project.version
 	}
