@@ -1,0 +1,8 @@
+{
+  "package": "org.fury_phoenix.silentlibpatch.mixin",
+  "required": true,
+  "client": [
+    "ClientTicksMixin"
+  ],
+  "refmap": "mixins.silentlibpatch.refmap.json"
+}
