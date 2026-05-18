@@ -8,7 +8,10 @@ import org.apache.logging.log4j.Logger;
 @Mod(
     modid = SilentLibPatch.MODID,
     name = "Silent Lib Patch",
-    version = "1.0"
+    version = "1.0",
+    clientSideOnly = true,
+    acceptableRemoteVersions = "*",
+    acceptableSaveVersions = "*"
 )
 public class SilentLibPatch {
     public static final String MODID = "silentlibpatch";
