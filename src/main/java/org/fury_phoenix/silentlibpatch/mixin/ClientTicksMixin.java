@@ -10,11 +10,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Queue;
 
-@Mixin(value = ClientTicks.class, remap = false)
-public class ClientTicksMixin {
-    @Shadow
+@Mixin(value = ClientTicks.class)
+public abstract class ClientTicksMixin {
+    @Shadow(remap = false)
     private static volatile Queue<Runnable> scheduledActions;
-    @Inject(method = "scheduleAction", at = @At(value = "INVOKE", target = "Lorg/apache/logging/log4j/Logger;warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V"), cancellable = true)
+    @Inject(method = "scheduleAction", at = @At(value = "INVOKE", target = "Lorg/apache/logging/log4j/Logger;warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V"), cancellable = true, remap = false)
     private static void patchOverflow(Runnable action, CallbackInfo ci) {
         SilentLib.LOGGER.warn("Too many client tick actions queued! Currently at {} items. Adding '{}'.", scheduledActions.size(), action);
         ci.cancel();

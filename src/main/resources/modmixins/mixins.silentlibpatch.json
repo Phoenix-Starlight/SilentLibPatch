@@ -4,5 +4,8 @@
   "client": [
     "ClientTicksMixin"
   ],
+  "mods": [
+    "silentlib"
+  ],
   "refmap": "mixins.silentlibpatch.refmap.json"
 }
